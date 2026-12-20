@@ -19,6 +19,10 @@ interface Props {
 
 maplibregl.setWorkerUrl(workerUrl)
 
+// A small lit candle for each memorial.
+const CANDLE = '<svg viewBox="0 0 14 24" width="14" height="24" aria-hidden="true"><ellipse cx="7" cy="6" rx="5.5" ry="6" fill="#F3C969" opacity="0.35"/><path d="M7 1.5C4.6 5.2 5 8.6 7 9.4C9 8.6 9.4 5.2 7 1.5Z" fill="#E7A93C"/><path d="M7 4.6C6.1 6.3 6.3 7.9 7 8.3C7.7 7.9 7.9 6.3 7 4.6Z" fill="#FFF3C4"/><line x1="7" y1="9" x2="7" y2="10.6" stroke="#1F1B16" stroke-width="0.8"/><rect x="3.6" y="10.4" width="6.8" height="12" rx="1.2" fill="#F6F1E6" stroke="#B4432E" stroke-width="1.2"/></svg>'
+
+
 const OVERVIEW = { center: [-170, 24] as [number, number], zoom: 1.7, pitch: 0, bearing: 0 }
 const ENPING: [number, number] = [112.31, 22.18]
 const VENEZUELA: [number, number] = [-66.88 + 360, 10.49]
@@ -90,11 +94,12 @@ const MapView = forwardRef<MapHandle, Props>(function MapView({ events, reducedM
     })
     events.filter((e) => e.group === 'memorial' || e.id === 'm18').forEach((ev) => {
       const el = document.createElement('button')
-      el.className = 'mem-dot'
+      el.className = 'mem-candle'
+      el.innerHTML = `<span class="mc-inner">${CANDLE}</span>`
       el.setAttribute('aria-label', `${ev.title}, ${ev.city}, ${ev.date}`)
       el.title = `${ev.date} · ${ev.city}`
       el.onclick = (e) => { e.stopPropagation(); onSelect(ev.id) }
-      new maplibregl.Marker({ element: el }).setLngLat(ev.lngLat).addTo(m)
+      new maplibregl.Marker({ element: el, anchor: 'bottom', offset: [0, 2] }).setLngLat(ev.lngLat).addTo(m)
     })
     return () => m.remove()
   }, [events, onSelect])

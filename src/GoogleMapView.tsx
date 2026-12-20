@@ -27,12 +27,12 @@ function arc(a: google.maps.LatLngLiteral, b: google.maps.LatLngLiteral, c: goog
 }
 
 // An accessible HTML button pinned to the map (classic Markers can't be buttons).
-function htmlMarker(map: google.maps.Map, pos: google.maps.LatLngLiteral, el: HTMLElement) {
+function htmlMarker(map: google.maps.Map, pos: google.maps.LatLngLiteral, el: HTMLElement, anchor = 'translate(-50%, -50%)') {
   class Pin extends google.maps.OverlayView {
     onAdd() { this.getPanes()!.overlayMouseTarget.appendChild(el) }
     draw() {
       const p = this.getProjection().fromLatLngToDivPixel(new google.maps.LatLng(pos))
-      if (p) { el.style.position = 'absolute'; el.style.left = `${p.x}px`; el.style.top = `${p.y}px`; el.style.transform = 'translate(-50%, -50%)' }
+      if (p) { el.style.position = 'absolute'; el.style.left = `${p.x}px`; el.style.top = `${p.y}px`; el.style.transform = anchor }
     }
     onRemove() { el.remove() }
   }
@@ -40,6 +40,9 @@ function htmlMarker(map: google.maps.Map, pos: google.maps.LatLngLiteral, el: HT
   pin.setMap(map)
   return pin
 }
+
+// A small lit candle for each memorial.
+const CANDLE = '<svg viewBox="0 0 14 24" width="14" height="24" aria-hidden="true"><ellipse cx="7" cy="6" rx="5.5" ry="6" fill="#F3C969" opacity="0.35"/><path d="M7 1.5C4.6 5.2 5 8.6 7 9.4C9 8.6 9.4 5.2 7 1.5Z" fill="#E7A93C"/><path d="M7 4.6C6.1 6.3 6.3 7.9 7 8.3C7.7 7.9 7.9 6.3 7 4.6Z" fill="#FFF3C4"/><line x1="7" y1="9" x2="7" y2="10.6" stroke="#1F1B16" stroke-width="0.8"/><rect x="3.6" y="10.4" width="6.8" height="12" rx="1.2" fill="#F6F1E6" stroke="#B4432E" stroke-width="1.2"/></svg>'
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
@@ -107,11 +110,12 @@ const GoogleMapView = forwardRef<MapHandle, Props>(function GoogleMapView({ even
     })
     events.filter((e) => e.group === 'memorial' || e.id === 'm18').forEach((ev) => {
       const el = document.createElement('button')
-      el.className = 'mem-dot'
+      el.className = 'mem-candle'
+      el.innerHTML = `<span class="mc-inner">${CANDLE}</span>`
       el.setAttribute('aria-label', `${ev.title}, ${ev.city}, ${ev.date}`)
       el.title = `${ev.date} · ${ev.city}`
       el.onclick = (e) => { e.stopPropagation(); onSelect(ev.id) }
-      pins.push(htmlMarker(m, { lat: ev.lngLat[1], lng: ev.lngLat[0] }, el))
+      pins.push(htmlMarker(m, { lat: ev.lngLat[1], lng: ev.lngLat[0] }, el, 'translate(-50%, -92%)'))
     })
     return () => { pins.forEach((p) => p.setMap(null)); lines.forEach((l) => l.setMap(null)) }
   }, [events, onSelect])

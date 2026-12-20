@@ -205,23 +205,100 @@ function pos(sort: number) {
   return 80 + ((sort - split) / (2026.97 - split)) * 19
 }
 
+// A small picture for the timeline preview: the event's first free photo, or the first sketch in its scene.
+const thumbCache = new Map<string, Promise<string | null>>()
+function thumbFor(ev: MemorialEvent): Promise<string | null> {
+  let t = thumbCache.get(ev.id)
+  if (!t) {
+    if (ev.photos?.length) t = loadPhotos(ev).then((p) => p[0]?.src ?? null)
+    else if (ev.status !== 'silence' && ev.scene?.figures.length) t = Promise.resolve(`${import.meta.env.BASE_URL}figures/${ev.scene.figures[0].src}.svg`)
+    else t = Promise.resolve(null)
+    thumbCache.set(ev.id, t)
+  }
+  return t
+}
+
+const REACH = 90 // px around the pointer that the dock-like swell reaches
+
 function Timeline({ onPick, activeId }: { onPick: (id: string) => void; activeId: string | null }) {
+  const box = useRef<HTMLDivElement>(null)
+  const [mouse, setMouse] = useState<number | null>(null)
+  const [focusId, setFocusId] = useState<string | null>(null)
+  const [width, setWidth] = useState(0)
+  const [thumb, setThumb] = useState<{ id: string; src: string | null } | null>(null)
+
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setWidth(el.clientWidth))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const xs = useMemo(() => EVENTS.map((e) => (pos(e.sort) / 100) * width), [width])
+  // The event nearest the pointer, if it is close enough to be the one you mean.
+  const nearest = useMemo(() => {
+    if (mouse === null) return -1
+    let best = -1, bd = Infinity
+    xs.forEach((x, i) => { const d = Math.abs(x - mouse); if (d < bd) { bd = d; best = i } })
+    return bd <= 24 ? best : -1
+  }, [mouse, xs])
+  const shownIdx = nearest >= 0 ? nearest : focusId ? EVENTS.findIndex((e) => e.id === focusId) : -1
+  const shown = shownIdx >= 0 ? EVENTS[shownIdx] : null
+
+  useEffect(() => {
+    if (!shown) return
+    let alive = true
+    thumbFor(shown).then((src) => alive && setThumb({ id: shown.id, src }))
+    return () => { alive = false }
+  }, [shown])
+
+  const onMove = (e: React.MouseEvent) => {
+    const r = box.current!.getBoundingClientRect()
+    setMouse(e.clientX - r.left)
+  }
+
+  const cardLeft = shown ? Math.min(Math.max(xs[shownIdx], 110), width - 110) : 0
   return (
-    <div className="timeline" aria-label="Timeline">
+    <div
+      ref={box}
+      className={`timeline ${mouse !== null ? 'docking' : ''}`}
+      aria-label="Timeline"
+      onMouseMove={onMove}
+      onMouseLeave={() => setMouse(null)}
+      onClick={(e) => { if (nearest >= 0 && e.target === e.currentTarget) onPick(EVENTS[nearest].id) }}
+    >
       <div className="tl-line" />
-      {EVENTS.map((e) => (
-        <button
-          key={e.id}
-          className={`tl-dot ${e.status} ${e.group} ${activeId === e.id ? 'on' : ''}`}
-          style={{ left: `${pos(e.sort)}%` }}
-          onClick={() => onPick(e.id)}
-          aria-label={`${e.date}: ${e.title}`}
-          title={`${e.date} · ${e.title}`}
-        />
-      ))}
+      {EVENTS.map((e, i) => {
+        // Dock-like swell: dots near the pointer grow and rise, the nearest most of all.
+        const d = mouse === null ? Infinity : Math.abs(xs[i] - mouse)
+        const k = Math.max(0, 1 - d / REACH)
+        const swell = k * k * (3 - 2 * k)
+        const lift = i === shownIdx ? 1 : swell
+        return (
+          <button
+            key={e.id}
+            className={`tl-dot ${e.status} ${e.group} ${activeId === e.id ? 'on' : ''} ${i === shownIdx ? 'pop' : ''}`}
+            style={{ left: `${pos(e.sort)}%`, ['--s' as string]: (1 + lift * 1.6).toFixed(3), ['--y' as string]: `${(-lift * 10).toFixed(1)}px`, zIndex: i === shownIdx ? 3 : 1 }}
+            onClick={(ev) => { ev.stopPropagation(); onPick(nearest >= 0 ? EVENTS[nearest].id : e.id) }}
+            onFocus={() => setFocusId(e.id)}
+            onBlur={() => setFocusId((f) => (f === e.id ? null : f))}
+            aria-label={`${e.date}: ${e.title}`}
+          />
+        )
+      })}
       {[['1984', 1984], ['2002', 2002], ['2015', 2015], ['2022', 2022], ['Nov 25', 2026.9], ['Dec 20', 2026.97]].map(([l, s]) => (
         <span key={l} className="tl-year" style={{ left: `${pos(s as number)}%` }}>{l}</span>
       ))}
+      {shown && (
+        <div className="tl-card" style={{ left: cardLeft }} aria-hidden="true">
+          {thumb?.id === shown.id && thumb.src && (
+            <img src={thumb.src} alt="" className={shown.photos?.length ? 'photo' : 'sketch'} />
+          )}
+          <span className="tl-c-date">{shown.date}{shown.city ? ` · ${shown.city}` : ''}</span>
+          <strong>{shown.title}</strong>
+        </div>
+      )}
     </div>
   )
 }
