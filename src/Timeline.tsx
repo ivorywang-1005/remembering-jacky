@@ -106,7 +106,7 @@ export default function Timeline({ events, onPick, activeId }: Props) {
     return () => { alive = false }
   }, [shown])
 
-  const ticks: [string, number][] = [['1984', 1984], ['2002', 2002], ['2015', 2015], ['2022', 2022], ['Nov 25', 2026.9], ['Dec 5', 2026.945], ['Dec 12', 2026.952], ['Dec 20', 2026.97]]
+  const ticks: [string, number][] = [['1984', 1984], ['2002', 2002], ['2015', 2015], ['2022', 2022], ['Nov 25', 2026.9], ['Dec 20', 2026.97]]
 
   return (
     <div
