@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" width="360" height="420"><g stroke="#2B2520" stroke-width="4" fill="none"><path d="M180 60L110 410M180 60L250 410M180 60V410"/></g>
+<rect x="95" y="90" width="170" height="210" rx="4" fill="#FBF8F2" stroke="#2B2520" stroke-width="5"/>
+<rect x="112" y="108" width="136" height="174" fill="#E7E1D5" stroke="#8C8070" stroke-width="2" stroke-dasharray="8 6"/>
+<path d="M95 90L180 70L265 90" fill="none" stroke="#2B2520" stroke-width="3"/>
+<text x="180" y="190" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#5E564E">Portrait</text><text x="180" y="212" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#5E564E">family photo</text>
+<path d="M130 300C150 330 210 330 230 300" fill="#F2F0EA" stroke="#2B2520" stroke-width="3"/></svg>

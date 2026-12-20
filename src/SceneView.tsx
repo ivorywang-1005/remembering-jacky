@@ -107,10 +107,10 @@ export default function SceneView({ ev }: { ev: MemorialEvent }) {
       <Suspense fallback={null}>
         {sc.panorama ? <PhotoPanorama url={base + sc.panorama} /> : <Panorama ev={ev} />}
         {sc.figures.map((f) => (
-          <Sprite key={f.src + f.angle} url={`${base}figures/${f.src}.svg`} angle={f.angle} label={f.label} />
+          <Sprite key={f.src + f.angle} url={`${base}figures/${f.src}.svg`} angle={f.angle} label={f.label} height={f.height} />
         ))}
         {sc.emptySeat && <Sprite url={SEAT} angle={4} label="his empty seat" />}
-        {sc.memorial && [-14, -7, 0, 7, 14].map((a, i) => <Sprite key={a} url={CANDLE} angle={a} height={1.1 + (i % 2) * 0.3} y={-1.5} />)}
+        {sc.memorial && sc.figures.length === 0 && [-14, -7, 0, 7, 14].map((a, i) => <Sprite key={a} url={CANDLE} angle={a} height={1.1 + (i % 2) * 0.3} y={-1.5} />)}
       </Suspense>
       <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={-0.35} target={[0, 0, -0.01]} />
     </Canvas>

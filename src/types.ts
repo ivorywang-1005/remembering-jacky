@@ -12,6 +12,8 @@ export interface Figure {
   /** Degrees left (-) or right (+) of straight ahead */
   angle: number
   label?: string
+  /** Height in scene units (people are 3.4) */
+  height?: number
 }
 
 export interface Scene {

@@ -69,7 +69,7 @@ const MapView = forwardRef<MapHandle, Props>(function MapView({ events, reducedM
       el.onclick = (e) => { e.stopPropagation(); onSelect(ev.id) }
       new maplibregl.Marker({ element: el }).setLngLat(ev.lngLat).addTo(m)
     })
-    events.filter((e) => e.group === 'memorial').forEach((ev) => {
+    events.filter((e) => e.group === 'memorial' || e.id === 'm18').forEach((ev) => {
       const el = document.createElement('button')
       el.className = 'mem-dot'
       el.setAttribute('aria-label', `${ev.title}, ${ev.city}, ${ev.date}`)

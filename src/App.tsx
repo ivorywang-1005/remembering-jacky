@@ -122,7 +122,7 @@ function JourneyPanel({ open, onClose, onPick, activeId }: { open: boolean; onCl
     ['His life', EVENTS.filter((e) => e.group === 'life')],
     ['Family', EVENTS.filter((e) => e.group === 'family')],
     ['November 25, 2026', EVENTS.filter((e) => e.group === 'lastday')],
-    ['After', EVENTS.filter((e) => e.group === 'end')],
+    ['December 2026', EVENTS.filter((e) => e.group === 'end')],
   ]
   const memorials = EVENTS.filter((e) => e.group === 'memorial')
   return (
@@ -183,6 +183,7 @@ function Timeline({ onPick, activeId }: { onPick: (id: string) => void; activeId
 function SceneChrome({ ev, onClose, onPrev, onNext }: { ev: MemorialEvent; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
   const badge = BADGE[ev.status]
   const hasJacky = ev.scene?.figures.some((f) => f.src.startsWith('jacky'))
+  const showMedia = ev.scene?.memorial
   const dark = ev.status === 'silence'
   return (
     <>
@@ -201,7 +202,7 @@ function SceneChrome({ ev, onClose, onPrev, onNext }: { ev: MemorialEvent; onClo
           {badge && <span className={`badge ${badge[1]}`}>{badge[0]}</span>}
           <h2>{ev.title} {ev.titleZh && <span lang="zh">{ev.titleZh}</span>}</h2>
           <p>{ev.body}</p>
-          {ev.scene?.memorial && (
+          {showMedia && (
             <div className="media">
               <div className="slot">Photo · shared with permission</div>
               <div className="slot">Photo</div>

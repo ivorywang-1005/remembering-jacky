@@ -1192,20 +1192,20 @@
   },
   {
    "id": "m18",
-   "group": "memorial",
+   "group": "end",
    "date": "Dec 18, 2026",
    "sort": 2026.95818,
-   "title": "Funeral, speeches and a procession with a brass band",
+   "title": "His funeral",
    "place": "Wan Shou Funeral Home, Bensonhurst · Brooklyn, NY",
    "city": "Brooklyn, NY",
    "lngLat": [
     -73.9968,
     40.6045
    ],
-   "zoom": 15.5,
-   "pitch": 60,
-   "status": "memorial",
-   "body": "Organized by His family.",
+   "zoom": 16,
+   "pitch": 62,
+   "status": "reported",
+   "body": "On December 18, a public visitation began at 8 am in his own neighbourhood of Bensonhurst. Officials spoke, and a brass band led the funeral procession before his burial at Moravian Cemetery on Staten Island. His son, sister and other relatives had travelled from China; his mother did not make the journey.",
    "sources": [
     {
      "name": "NPR",
@@ -1214,14 +1214,62 @@
     {
      "name": "Korea Times",
      "url": "https://www.koreatimes.co.kr/world/20261218/funeral-to-be-held-for-chinese-chef-liang-jiecai-murdered-on-ny-subway"
+    },
+    {
+     "name": "CBS58 / CNN",
+     "url": "https://www.cbs58.com/news/mourners-to-hold-funeral-for-jacky-liang-dedicated-father-and-hardworking-brooklyn-chef-killed-in-subway-attack"
+    },
+    {
+     "name": "WLOS",
+     "url": "https://wlos.com/news/nation-world/brooklyn-chef-jacky-liangs-funeral-set-for-dec-18-after-deadly-subway-beating-new-york-city-relatives-chinese-immigrant-president-trump-visas-mayor-mamdani-gofundme-fundraiser-nypd-national-guard-teens-charged"
     }
    ],
    "scene": {
-    "tint": "#E8E4DC",
-    "setting": "Wan Shou Funeral Home, Bensonhurst",
-    "figures": [],
-    "memorial": true
-   }
+    "tint": "#E6E3DE",
+    "setting": "Outside the funeral home on a December morning (photos only with the family’s permission)",
+    "memorial": true,
+    "figures": [
+     {
+      "src": "wreath",
+      "angle": -24,
+      "height": 2.6
+     },
+     {
+      "src": "easel",
+      "angle": -12,
+      "height": 3.0,
+      "label": "his portrait"
+     },
+     {
+      "src": "mourner_a",
+      "angle": 0
+     },
+     {
+      "src": "mourner_b",
+      "angle": 6
+     },
+     {
+      "src": "mourner_c",
+      "angle": 12
+     },
+     {
+      "src": "band_trumpet",
+      "angle": 24,
+      "label": "brass band"
+     },
+     {
+      "src": "band_tuba",
+      "angle": 31
+     },
+     {
+      "src": "wreath",
+      "angle": 40,
+      "height": 2.6
+     }
+    ]
+   },
+   "titleZh": "葬礼",
+   "bearing": -15
   },
   {
    "id": "m19",
