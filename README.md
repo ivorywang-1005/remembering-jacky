@@ -58,3 +58,14 @@ npm run dev
 ## Map data
 
 © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, served by OpenFreeMap. Coastline fallback derived from the `global-land-mask` dataset.
+
+## Memorial photos
+
+Memorial events show freely licensed photos from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Remembrance_events_for_Jacky_Jie_Cai_Liang) instead of Street View. Use ← → to move through an event's photos; past the last photo the arrows move to the next moment.
+
+- Which photos belong to which event is set by the `photos` list on each event in `src/data/events.json` (a Commons category, optional `include` / `exclude` patterns on file names, or a list of `files`).
+- **To hide a photo**, add its file name to that source's `exclude` pattern, for example `"exclude": "- 027\\.jpg$|Some file name"`.
+- At deploy time `scripts/fetch-photos.mjs` saves copies into the site (`public/photos/`) with `manifest.json` and a `CREDITS.md` listing every photo's photographer and license. If Commons can't be reached, the site loads the same photos live from Commons.
+- Every photo is shown with its photographer, license and a link to its Commons page, as the licenses require.
+- Undescribed photos from the December 12 Brooklyn vigil (files 021–038) are left out on purpose: Jacky's son was at that vigil, and the site never shows him. Review them before including them.
+- News photos (NYT, AP, Reuters and others) are not included: they need permission. Track requests in the project spreadsheet.

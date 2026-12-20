@@ -4,8 +4,10 @@ import data from './data/events.json'
 import MapView, { type MapHandle } from './MapView'
 import GoogleMapView from './GoogleMapView'
 import StreetViewScene from './StreetViewScene'
+import PhotoGallery from './PhotoGallery'
+import { loadPhotos } from './photos'
 import { loadGoogle } from './google'
-import type { MemorialEvent } from './types'
+import type { MemorialEvent, Photo } from './types'
 
 const SceneView = lazy(() => import('./SceneView'))
 const EVENTS = data.events as MemorialEvent[]
@@ -51,6 +53,20 @@ export default function App() {
   const active = useMemo(() => EVENTS.find((e) => e.id === activeId) ?? null, [activeId])
   const index = active ? EVENTS.indexOf(active) : -1
 
+  // Memorials with freely licensed photos show them instead of Street View.
+  const [photoState, setPhotoState] = useState<{ id: string; list: Photo[] | null }>({ id: '', list: null })
+  useEffect(() => {
+    if (!active?.photos?.length) return
+    let alive = true
+    setPhotoState({ id: active.id, list: null })
+    loadPhotos(active).then((list) => alive && setPhotoState({ id: active.id, list }))
+    return () => { alive = false }
+  }, [active])
+  const wantsPhotos = !!active?.photos?.length
+  const photos = wantsPhotos && photoState.id === active?.id ? photoState.list : null
+  const photosLoading = wantsPhotos && photos === null
+  const gallery = !!photos && photos.length > 0
+
   const open = useCallback((id: string) => {
     const ev = EVENTS.find((e) => e.id === id)
     if (!ev) return
@@ -71,12 +87,13 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if (!active) return
       if (e.key === 'Escape') close()
+      if (gallery) return // the gallery handles the arrow keys itself
       if (e.key === 'ArrowRight' && index < EVENTS.length - 1) open(EVENTS[index + 1].id)
       if (e.key === 'ArrowLeft' && index > 0) open(EVENTS[index - 1].id)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [active, index, open, close])
+  }, [active, index, open, close, gallery])
 
   return (
     <div className={`app phase-${phase}`}>
@@ -113,6 +130,15 @@ export default function App() {
           >
             {active.status === 'silence' ? (
               <Silence ev={active} />
+            ) : photosLoading ? (
+              <div className="scene-loading">Loading photos…</div>
+            ) : gallery ? (
+              <PhotoGallery
+                ev={active}
+                photos={photos!}
+                onPrevMoment={index > 0 ? () => open(EVENTS[index - 1].id) : undefined}
+                onNextMoment={index < EVENTS.length - 1 ? () => open(EVENTS[index + 1].id) : undefined}
+              />
             ) : google === 'yes' && !noCoverage[active.id] ? (
               <StreetViewScene ev={active} onNoCoverage={markNoCoverage} />
             ) : (
@@ -122,7 +148,8 @@ export default function App() {
             )}
             <SceneChrome
               ev={active}
-              streetView={google === 'yes' && !noCoverage[active.id] && active.status !== 'silence'}
+              streetView={!gallery && !photosLoading && google === 'yes' && !noCoverage[active.id] && active.status !== 'silence'}
+              photoCount={gallery ? photos!.length : photosLoading ? -1 : 0}
               onClose={close}
               onPrev={index > 0 ? () => open(EVENTS[index - 1].id) : undefined}
               onNext={index < EVENTS.length - 1 ? () => open(EVENTS[index + 1].id) : undefined}
@@ -199,10 +226,10 @@ function Timeline({ onPick, activeId }: { onPick: (id: string) => void; activeId
   )
 }
 
-function SceneChrome({ ev, streetView, onClose, onPrev, onNext }: { ev: MemorialEvent; streetView: boolean; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
+function SceneChrome({ ev, streetView, photoCount, onClose, onPrev, onNext }: { ev: MemorialEvent; streetView: boolean; photoCount: number; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
   const badge = BADGE[ev.status]
   const hasJacky = ev.scene?.figures.some((f) => f.src.startsWith('jacky'))
-  const showMedia = ev.scene?.memorial
+  const gallery = photoCount !== 0
   const dark = ev.status === 'silence'
   return (
     <>
@@ -213,8 +240,8 @@ function SceneChrome({ ev, streetView, onClose, onPrev, onNext }: { ev: Memorial
           <strong>{ev.place}</strong>
         </div>
       </div>
-      {ev.scene && streetView && <p className="pano-hint">Street View imagery from Google · sketches added · drag to look around</p>}
-      {ev.scene && !streetView && !ev.scene.panorama && (
+      {ev.scene && !gallery && streetView && <p className="pano-hint">Street View imagery from Google · sketches added · drag to look around</p>}
+      {ev.scene && !gallery && !streetView && !ev.scene.panorama && (
         <p className="pano-hint">360° photo to come: {ev.scene.setting} · drag to look around</p>
       )}
       {!dark && (
@@ -222,12 +249,11 @@ function SceneChrome({ ev, streetView, onClose, onPrev, onNext }: { ev: Memorial
           {badge && <span className={`badge ${badge[1]}`}>{badge[0]}</span>}
           <h2>{ev.title} {ev.titleZh && <span lang="zh">{ev.titleZh}</span>}</h2>
           <p>{ev.body}</p>
-          {showMedia && (
-            <div className="media">
-              <div className="slot">Photo · shared with permission</div>
-              <div className="slot">Photo</div>
-              <div className="slot video">Video clip</div>
-            </div>
+          {photoCount > 0 && (
+            <p className="photo-note">{photoCount} freely licensed {photoCount === 1 ? 'photo' : 'photos'} from Wikimedia Commons · use ← → to look through {photoCount === 1 ? 'it' : 'them'}</p>
+          )}
+          {ev.scene?.memorial && photoCount === 0 && !ev.photos?.length && (
+            <p className="photo-note">No freely licensed photos of this event yet.</p>
           )}
           {ev.sources.length > 0 && (
             <p className="sources">
@@ -240,9 +266,9 @@ function SceneChrome({ ev, streetView, onClose, onPrev, onNext }: { ev: Memorial
           {hasJacky && <p className="face-note">Jacky’s face is a placeholder until a portrait drawn from a family photo is ready.</p>}
         </article>
       )}
-      <div className={`stepper ${dark ? 'dark' : ''}`}>
-        <button className="pill" onClick={onPrev} disabled={!onPrev} aria-label="Previous moment">←</button>
-        <button className="pill" onClick={onNext} disabled={!onNext} aria-label="Next moment">→</button>
+      <div className={`stepper ${dark ? 'dark' : ''} ${gallery ? 'small' : ''}`}>
+        <button className="pill" onClick={onPrev} disabled={!onPrev} aria-label="Previous moment">{gallery ? '‹ Previous moment' : '←'}</button>
+        <button className="pill" onClick={onNext} disabled={!onNext} aria-label="Next moment">{gallery ? 'Next moment ›' : '→'}</button>
       </div>
     </>
   )
@@ -271,7 +297,8 @@ function About({ onClose }: { onClose: () => void }) {
           <li>People are drawn as sketches. Jacky’s face is a placeholder until a portrait drawn from a photo his family chooses is ready. His son is never named or shown with a face.</li>
           <li>His hometown is shown at town level, and no home addresses appear.</li>
           <li>The attack and his death are told in words only, and the accused minors never appear.</li>
-          <li>Photos and video are added only with permission from the people who took them. Street View imagery comes live from Google; only the sketches are added.</li>
+          <li>Memorial photos are freely licensed photos from Wikimedia Commons, each credited to its photographer with its license. Other photos and video are added only with permission from the people who took them.</li>
+          <li>Where a memorial has no free photos yet, Street View imagery comes live from Google; only the sketches are added.</li>
         </ul>
         <p>Corrections, photos or memories: please open an issue in this project’s repository.</p>
         <button className="pill" onClick={onClose}>Close</button>

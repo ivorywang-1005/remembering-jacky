@@ -30,6 +30,30 @@ export interface Scene {
   memorial?: boolean
 }
 
+/** Where to find freely licensed photos of an event on Wikimedia Commons */
+export interface PhotoSource {
+  /** Commons category name, without "Category:" */
+  category?: string
+  /** Individual file titles, with "File:" */
+  files?: string[]
+  /** Keep only file titles matching this regular expression */
+  include?: string
+  /** Leave out file titles matching this regular expression (use it to hide a photo) */
+  exclude?: string
+}
+
+export interface Photo {
+  title: string
+  src: string
+  width: number
+  height: number
+  author: string
+  license: string
+  licenseUrl?: string
+  caption: string
+  page: string
+}
+
 export interface MemorialEvent {
   id: string
   group: Group
@@ -48,4 +72,5 @@ export interface MemorialEvent {
   body: string
   sources: Source[]
   scene?: Scene
+  photos?: PhotoSource[]
 }

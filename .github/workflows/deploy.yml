@@ -24,6 +24,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Save the freely licensed memorial photos from Wikimedia Commons into the site.
+      # If Commons is unreachable the site falls back to loading them live, so a failure here doesn't stop the deploy.
+      - run: node scripts/fetch-photos.mjs
+        continue-on-error: true
       - run: npm run build
         env:
           # Set in the repo: Settings > Secrets and variables > Actions > GOOGLE_MAPS_API_KEY
