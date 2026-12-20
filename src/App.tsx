@@ -213,7 +213,7 @@ function SceneChrome({ ev, onClose, onPrev, onNext }: { ev: MemorialEvent; onClo
             <p className="sources">
               {ev.scene?.memorial ? 'Coverage: ' : 'Sources: '}
               {ev.sources.map((s, i) => (
-                <span key={s.url + i}>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a></span>
+                <span key={s.url + i}>{i > 0 && ' · '}<a href={s.url} target="_blank" rel="noreferrer">{s.name}</a>{s.paywall && <span className="paywall"> (subscription)</span>}</span>
               ))}
             </p>
           )}

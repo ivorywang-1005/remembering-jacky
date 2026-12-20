@@ -29,6 +29,7 @@ Corrections, photos (with permission) and memories are welcome: please open an i
 
 Everything lives in **`src/data/events.json`**. Each event has:
 
+- Sources behind a paywall get `"paywall": true`, which shows a small "(subscription)" tag. Where you can, pair them with a free source or a gift link.
 - `date`, `sort` (a number used for ordering and the timeline), `title`, `place`, `body`, `sources`
 - `status`: `reported`, `imagined`, `planned`, `silence` (words only, no scene) or `memorial`
 - `lngLat`, `zoom`, `pitch`, `bearing`: where the map flies to

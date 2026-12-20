@@ -4,6 +4,8 @@ export type Group = 'life' | 'family' | 'lastday' | 'end' | 'memorial'
 export interface Source {
   name: string
   url: string
+  /** Behind a subscription paywall */
+  paywall?: boolean
 }
 
 export interface Figure {
