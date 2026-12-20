@@ -123,3 +123,5 @@ a:hover { color: #8E3220; }
 }
 
 .paywall { color: var(--ink-3); font-style: italic; }
+
+.streetview { position: absolute; inset: 0; }

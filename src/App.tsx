@@ -2,6 +2,9 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { AnimatePresence, motion } from 'framer-motion'
 import data from './data/events.json'
 import MapView, { type MapHandle } from './MapView'
+import GoogleMapView from './GoogleMapView'
+import StreetViewScene from './StreetViewScene'
+import { loadGoogle } from './google'
 import type { MemorialEvent } from './types'
 
 const SceneView = lazy(() => import('./SceneView'))
@@ -34,6 +37,17 @@ export default function App() {
   const [phase, setPhase] = useState<Phase>('map')
   const [panel, setPanel] = useState(false)
   const [about, setAbout] = useState(false)
+  // Google Maps when a key is configured and Google loads; otherwise the open ink-wash map.
+  const [google, setGoogle] = useState<'loading' | 'yes' | 'no'>('loading')
+  useEffect(() => {
+    loadGoogle().then((ok) => setGoogle(ok ? 'yes' : 'no'))
+    const fail = () => setGoogle('no')
+    window.addEventListener('google-auth-failure', fail)
+    return () => window.removeEventListener('google-auth-failure', fail)
+  }, [])
+  const [noCoverage, setNoCoverage] = useState<Record<string, boolean>>({})
+  const markNoCoverage = useCallback(() => { if (activeIdRef.current) setNoCoverage((c) => ({ ...c, [activeIdRef.current!]: true })) }, [])
+  const activeIdRef = useRef<string | null>(null)
   const active = useMemo(() => EVENTS.find((e) => e.id === activeId) ?? null, [activeId])
   const index = active ? EVENTS.indexOf(active) : -1
 
@@ -42,6 +56,7 @@ export default function App() {
     if (!ev) return
     setPanel(false)
     setActiveId(id)
+    activeIdRef.current = id
     setPhase('flying')
     mapRef.current?.flyTo(ev, () => setPhase('scene'))
   }, [])
@@ -65,7 +80,8 @@ export default function App() {
 
   return (
     <div className={`app phase-${phase}`}>
-      <MapView ref={mapRef} events={EVENTS} reducedMotion={reduced} onSelect={open} />
+      {google === 'yes' && <GoogleMapView ref={mapRef} events={EVENTS} reducedMotion={reduced} onSelect={open} />}
+      {google === 'no' && <MapView ref={mapRef} events={EVENTS} reducedMotion={reduced} onSelect={open} />}
 
       <header className="wordmark">
         <div className="seal-mark" aria-hidden="true">梁杰财</div>
@@ -97,6 +113,8 @@ export default function App() {
           >
             {active.status === 'silence' ? (
               <Silence ev={active} />
+            ) : google === 'yes' && !noCoverage[active.id] ? (
+              <StreetViewScene ev={active} onNoCoverage={markNoCoverage} />
             ) : (
               <Suspense fallback={<div className="scene-loading">Loading the scene…</div>}>
                 <SceneView ev={active} />
@@ -104,6 +122,7 @@ export default function App() {
             )}
             <SceneChrome
               ev={active}
+              streetView={google === 'yes' && !noCoverage[active.id] && active.status !== 'silence'}
               onClose={close}
               onPrev={index > 0 ? () => open(EVENTS[index - 1].id) : undefined}
               onNext={index < EVENTS.length - 1 ? () => open(EVENTS[index + 1].id) : undefined}
@@ -180,7 +199,7 @@ function Timeline({ onPick, activeId }: { onPick: (id: string) => void; activeId
   )
 }
 
-function SceneChrome({ ev, onClose, onPrev, onNext }: { ev: MemorialEvent; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
+function SceneChrome({ ev, streetView, onClose, onPrev, onNext }: { ev: MemorialEvent; streetView: boolean; onClose: () => void; onPrev?: () => void; onNext?: () => void }) {
   const badge = BADGE[ev.status]
   const hasJacky = ev.scene?.figures.some((f) => f.src.startsWith('jacky'))
   const showMedia = ev.scene?.memorial
@@ -194,7 +213,8 @@ function SceneChrome({ ev, onClose, onPrev, onNext }: { ev: MemorialEvent; onClo
           <strong>{ev.place}</strong>
         </div>
       </div>
-      {ev.scene && !ev.scene.panorama && (
+      {ev.scene && streetView && <p className="pano-hint">Street View imagery from Google · sketches added · drag to look around</p>}
+      {ev.scene && !streetView && !ev.scene.panorama && (
         <p className="pano-hint">360° photo to come: {ev.scene.setting} · drag to look around</p>
       )}
       {!dark && (
@@ -251,7 +271,7 @@ function About({ onClose }: { onClose: () => void }) {
           <li>People are drawn as sketches. Jacky’s face is a placeholder until a portrait drawn from a photo his family chooses is ready. His son is never named or shown with a face.</li>
           <li>His hometown is shown at town level, and no home addresses appear.</li>
           <li>The attack and his death are told in words only, and the accused minors never appear.</li>
-          <li>Photos and video are added only with permission from the people who took them.</li>
+          <li>Photos and video are added only with permission from the people who took them. Street View imagery comes live from Google; only the sketches are added.</li>
         </ul>
         <p>Corrections, photos or memories: please open an issue in this project’s repository.</p>
         <button className="pill" onClick={onClose}>Close</button>
