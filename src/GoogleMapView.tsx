@@ -61,6 +61,7 @@ const GoogleMapView = forwardRef<MapHandle, Props>(function GoogleMapView({ even
       minZoom: 2,
     })
     map.current = m
+    const lines: google.maps.Polyline[] = []
     new google.maps.Polyline({
       map: m,
       path: [...arc(ENPING, VENEZUELA, { lat: -18, lng: -155 }), ...arc(VENEZUELA, NEW_YORK, { lat: 26, lng: -60 }).slice(1)],
@@ -70,6 +71,31 @@ const GoogleMapView = forwardRef<MapHandle, Props>(function GoogleMapView({ even
       clickable: false,
     })
     const pins: google.maps.OverlayView[] = []
+
+    // The flight home he never took: New York to Guangdong, dotted, across the North Pacific.
+    const flightEv = events.find((e) => e.id === 'flight')
+    if (flightEv) {
+      const path = arc(NEW_YORK, ENPING, { lat: 62, lng: -165 })
+      const dotted = new google.maps.Polyline({
+        map: m,
+        path,
+        strokeOpacity: 0,
+        icons: [{ icon: { path: google.maps.SymbolPath.CIRCLE, scale: 1.6, fillColor: '#B4432E', fillOpacity: 0.9, strokeOpacity: 0 }, offset: '0', repeat: '9px' }],
+        clickable: true,
+        zIndex: 2,
+      })
+      dotted.addListener('click', () => onSelect(flightEv.id))
+      // A wide invisible line under the dots so they are easy to click.
+      const hit = new google.maps.Polyline({ map: m, path, strokeOpacity: 0, strokeWeight: 16, clickable: true, zIndex: 1 })
+      hit.addListener('click', () => onSelect(flightEv.id))
+      const tag = document.createElement('button')
+      tag.className = 'flight-tag'
+      tag.innerHTML = `<span aria-hidden="true">✈</span> ${flightEv.title} <span class="ft-date">${flightEv.date}</span>`
+      tag.setAttribute('aria-label', `${flightEv.title}, ${flightEv.place}, ${flightEv.date}`)
+      tag.onclick = (e) => { e.stopPropagation(); onSelect(flightEv.id) }
+      pins.push(htmlMarker(m, path[Math.round(path.length * 0.42)], tag))
+      lines.push(dotted, hit)
+    }
     events.filter((e) => e.group === 'life').forEach((ev, i) => {
       const el = document.createElement('button')
       el.className = 'seal'
@@ -87,7 +113,7 @@ const GoogleMapView = forwardRef<MapHandle, Props>(function GoogleMapView({ even
       el.onclick = (e) => { e.stopPropagation(); onSelect(ev.id) }
       pins.push(htmlMarker(m, { lat: ev.lngLat[1], lng: ev.lngLat[0] }, el))
     })
-    return () => pins.forEach((p) => p.setMap(null))
+    return () => { pins.forEach((p) => p.setMap(null)); lines.forEach((l) => l.setMap(null)) }
   }, [events, onSelect])
 
   useImperativeHandle(ref, () => ({

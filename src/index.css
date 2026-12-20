@@ -151,3 +151,8 @@ a:hover { color: #8E3220; }
   .gallery ~ .card { max-height: 30vh; }
   .stepper.small { display: none; }
 }
+
+/* The flight home, never taken */
+.flight-tag { border: 0; background: rgba(246,243,236,0.92); color: var(--seal); font: italic 14px var(--serif); padding: 4px 10px; border-radius: 12px; white-space: nowrap; box-shadow: 0 2px 8px rgba(31,27,22,0.1); min-height: 30px; }
+.flight-tag .ft-date { font: 11px var(--sans); color: var(--ink-3); font-style: normal; margin-left: 4px; }
+.flight-tag:hover { background: var(--paper); text-decoration: underline dotted; }

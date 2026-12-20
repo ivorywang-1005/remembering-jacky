@@ -56,7 +56,26 @@ const MapView = forwardRef<MapHandle, Props>(function MapView({ events, reducedM
       const route = [...arc(ENPING, VENEZUELA, [205, -18]), ...arc(VENEZUELA, NEW_YORK, [300, 26]).slice(1)]
       m.addSource('route', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: route } } })
       m.addLayer({ id: 'route', type: 'line', source: 'route', paint: { 'line-color': '#1F1B16', 'line-width': 1.4, 'line-opacity': 0.85 } })
+      // The flight home he never took: New York to Guangdong, dotted.
+      if (flightEv) {
+        m.addSource('flight', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: flightPath } } })
+        m.addLayer({ id: 'flight', type: 'line', source: 'flight', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#B4432E', 'line-width': 2.4, 'line-opacity': 0.9, 'line-dasharray': [0.1, 3] } })
+        m.addLayer({ id: 'flight-hit', type: 'line', source: 'flight', paint: { 'line-color': '#000', 'line-width': 16, 'line-opacity': 0 } })
+        m.on('click', 'flight-hit', () => onSelect(flightEv.id))
+        m.on('mouseenter', 'flight-hit', () => { m.getCanvas().style.cursor = 'pointer' })
+        m.on('mouseleave', 'flight-hit', () => { m.getCanvas().style.cursor = '' })
+      }
     })
+    const flightEv = events.find((e) => e.id === 'flight')
+    const flightPath = arc(NEW_YORK, ENPING, [195, 62])
+    if (flightEv) {
+      const tag = document.createElement('button')
+      tag.className = 'flight-tag'
+      tag.innerHTML = `<span aria-hidden="true">✈</span> ${flightEv.title} <span class="ft-date">${flightEv.date}</span>`
+      tag.setAttribute('aria-label', `${flightEv.title}, ${flightEv.place}, ${flightEv.date}`)
+      tag.onclick = (e) => { e.stopPropagation(); onSelect(flightEv.id) }
+      new maplibregl.Marker({ element: tag }).setLngLat(flightPath[Math.round(flightPath.length * 0.42)]).addTo(m)
+    }
 
     // Markers: numbered seals for his life, small ink dots for memorials.
     const life = events.filter((e) => e.group === 'life')
