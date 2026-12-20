@@ -1,0 +1,1401 @@
+{
+ "version": 1,
+ "updated": "2026-12-20",
+ "events": [
+  {
+   "id": "enping",
+   "group": "life",
+   "date": "c. 1984",
+   "sort": 1984,
+   "title": "Where his story began",
+   "titleZh": "恩平",
+   "place": "Enping, Guangdong (town level)",
+   "lngLat": [
+    112.31,
+    22.18
+   ],
+   "zoom": 11,
+   "pitch": 55,
+   "status": "reported",
+   "body": "The youngest of three, Jacky grew up in a village in Shengtang town. His father died when he was young. As a teenager he left to join his brother and sister in Venezuela, as many from Enping have done for over a century. He came home most Lunar New Years.",
+   "sources": [
+    {
+     "name": "21st Century Business Herald",
+     "url": "https://m.21jingji.com/article/20261211/herald/92f58214ef0220736c1f36250fed1b0f.html"
+    },
+    {
+     "name": "CBS58 / CNN",
+     "url": "https://www.cbs58.com/news/mourners-to-hold-funeral-for-jacky-liang-dedicated-father-and-hardworking-brooklyn-chef-killed-in-subway-attack"
+    }
+   ],
+   "scene": {
+    "tint": "#EDE7DA",
+    "setting": "Enping countryside",
+    "figures": [
+     {
+      "src": "jacky_water",
+      "angle": 8,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "venezuela",
+   "group": "life",
+   "date": "c. 2002",
+   "sort": 2002,
+   "title": "Twenty years abroad",
+   "titleZh": "委内瑞拉",
+   "place": "Venezuela (city not reported)",
+   "lngLat": [
+    -66.88,
+    10.49
+   ],
+   "zoom": 6,
+   "pitch": 40,
+   "status": "reported",
+   "body": "He followed his older brother and sister to Venezuela, where most emigrants from Enping have settled. Which city he lived in, and what work he did, have not been reported. This scene is representative, not a real location.",
+   "sources": [
+    {
+     "name": "Sina",
+     "url": "https://www.sina.cn/news/detail/5374368030135306.html"
+    },
+    {
+     "name": "Sing Tao",
+     "url": "https://dushi.singtao.ca/toronto/"
+    }
+   ],
+   "scene": {
+    "tint": "#E6EBE3",
+    "setting": "A representative street in Venezuela",
+    "figures": [
+     {
+      "src": "jacky_bag",
+      "angle": 10,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wedding",
+   "group": "family",
+   "date": "Date not reported",
+   "sort": 2008,
+   "title": "Getting married",
+   "titleZh": "成家",
+   "place": "Place not reported (shown at Enping)",
+   "lngLat": [
+    112.31,
+    22.18
+   ],
+   "zoom": 9,
+   "pitch": 30,
+   "status": "imagined",
+   "body": "Jacky was married. Reports don’t say when or where, and they differ on whether his wife was a current or former spouse. How she appears should come from the family.",
+   "sources": [
+    {
+     "name": "ifeng",
+     "url": "https://feng.ifeng.com/c/8ynH2YPkhLo"
+    }
+   ],
+   "scene": {
+    "tint": "#EDE4DA",
+    "setting": "A banquet hall or family home",
+    "figures": [
+     {
+      "src": "jacky_suit",
+      "angle": -6,
+      "label": "Jacky"
+     },
+     {
+      "src": "wife",
+      "angle": 6,
+      "label": "his wife"
+     }
+    ]
+   }
+  },
+  {
+   "id": "son",
+   "group": "family",
+   "date": "c. 2015",
+   "sort": 2015,
+   "title": "Becoming a father",
+   "titleZh": "得子",
+   "place": "Place not reported (shown at Enping)",
+   "lngLat": [
+    112.31,
+    22.18
+   ],
+   "zoom": 10,
+   "pitch": 30,
+   "status": "imagined",
+   "body": "His son was 11 in 2026, so he was born around 2015. Nothing about the birth has been published. His son is a minor, so he is never shown with a name, school or face.",
+   "sources": [
+    {
+     "name": "Yahoo / NBC",
+     "url": "https://www.yahoo.com/news/us/article/jacky-liang-jie-cai-was-an-immigrant-father-and-chef-remembered-as-cheerful-and-outgoing-after-his-death-following-a-nyc-subway-attack-000826197.html"
+    }
+   ],
+   "scene": {
+    "tint": "#EAE5DC",
+    "setting": "A family home",
+    "figures": [
+     {
+      "src": "jacky_hold",
+      "angle": 0,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "siblings",
+   "group": "family",
+   "date": "2002 – 2022",
+   "sort": 2016,
+   "title": "With his brother and sister",
+   "titleZh": "兄姐",
+   "place": "Venezuela (city not reported)",
+   "lngLat": [
+    -66.88,
+    10.49
+   ],
+   "zoom": 6,
+   "pitch": 30,
+   "status": "imagined",
+   "body": "He followed his older brother and sister to Venezuela as a teenager, and they still live there. His sister came home to Enping more often than his brother. Their time together isn’t described in reports.",
+   "sources": [
+    {
+     "name": "ifeng",
+     "url": "https://feng.ifeng.com/c/8ynH2YPkhLo"
+    },
+    {
+     "name": "Baidu Baike",
+     "url": "https://baike.baidu.com/item/%E6%A2%81%E6%9D%B0%E8%B4%A2/69982498"
+    }
+   ],
+   "scene": {
+    "tint": "#E4E9E0",
+    "setting": "A family meal in Venezuela",
+    "figures": [
+     {
+      "src": "jacky_sit",
+      "angle": -14,
+      "label": "Jacky"
+     },
+     {
+      "src": "sister_wave",
+      "angle": 0,
+      "label": "his sister"
+     },
+     {
+      "src": "brother_sit",
+      "angle": 14,
+      "label": "his brother"
+     }
+    ]
+   }
+  },
+  {
+   "id": "brooklyn",
+   "group": "life",
+   "date": "2022",
+   "sort": 2022,
+   "title": "Behind the wok",
+   "titleZh": "布鲁克林",
+   "place": "Bensonhurst, Brooklyn",
+   "lngLat": [
+    -73.993,
+    40.612
+   ],
+   "zoom": 15.5,
+   "pitch": 62,
+   "bearing": -20,
+   "status": "reported",
+   "body": "In 2022 he joined his cousin in Brooklyn. He cooked 11 to 13 hours a day, six days a week, in Cantonese kitchens around 18th Avenue: two years at Golden Bay Parkway Restaurant, then Jiahao Restaurant. He sent almost everything home and studied English.",
+   "sources": [
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/news/us-news/oil-burns-sore-back-long-hours-chef-liang-jacky-jie-cai-fed-new-york-rcna613415"
+    },
+    {
+     "name": "NY Post via Finwire",
+     "url": "https://finwire.io/news/general/nyc-chef-jacky-liang-was-planning-to-visit-family-in-china-days-after-he-was-killed-in-horiffic-subw"
+    },
+    {
+     "name": "21st Century Business Herald",
+     "url": "https://m.21jingji.com/article/20261211/herald/92f58214ef0220736c1f36250fed1b0f.html"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E2D8",
+    "setting": "18th Avenue, Bensonhurst",
+    "figures": [
+     {
+      "src": "jacky_chef",
+      "angle": 6,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "withson",
+   "group": "family",
+   "date": "New Year visits",
+   "sort": 2023,
+   "title": "Time with his son",
+   "titleZh": "父子",
+   "place": "Enping (town level)",
+   "lngLat": [
+    112.31,
+    22.18
+   ],
+   "zoom": 11,
+   "pitch": 40,
+   "status": "imagined",
+   "body": "Jacky came home most New Years and stayed a few months. His earnings supported his son, and he dreamed of bringing him to the US one day. How they spent their time together isn’t reported.",
+   "sources": [
+    {
+     "name": "21st Century Business Herald",
+     "url": "https://m.21jingji.com/article/20261211/herald/92f58214ef0220736c1f36250fed1b0f.html"
+    },
+    {
+     "name": "CBS58 / CNN",
+     "url": "https://www.cbs58.com/news/mourners-to-hold-funeral-for-jacky-liang-dedicated-father-and-hardworking-brooklyn-chef-killed-in-subway-attack"
+    }
+   ],
+   "scene": {
+    "tint": "#EEE6DA",
+    "setting": "Enping at New Year",
+    "figures": [
+     {
+      "src": "jacky_hand",
+      "angle": -4,
+      "label": "Jacky"
+     },
+     {
+      "src": "son",
+      "angle": 5,
+      "label": "his son"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fishing",
+   "group": "family",
+   "date": "March 2026",
+   "sort": 2026.2,
+   "title": "Fishing with his brother",
+   "titleZh": "鱼塘",
+   "place": "Enping (town level)",
+   "lngLat": [
+    112.31,
+    22.18
+   ],
+   "zoom": 11.5,
+   "pitch": 50,
+   "status": "reported",
+   "body": "During his last visit home, Jacky took a bucket to the fish pond with his eldest brother. That spring he also helped his mother grow vegetables and raise chickens and geese, before flying back to New York in late March.",
+   "sources": [
+    {
+     "name": "21st Century Business Herald",
+     "url": "https://m.21jingji.com/article/20261211/herald/92f58214ef0220736c1f36250fed1b0f.html"
+    }
+   ],
+   "scene": {
+    "tint": "#E3EAE4",
+    "setting": "A village fish pond in Enping",
+    "figures": [
+     {
+      "src": "brother_bucket",
+      "angle": -8,
+      "label": "eldest brother"
+     },
+     {
+      "src": "jacky_net",
+      "angle": 6,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "foodcart",
+   "group": "family",
+   "date": "2026",
+   "sort": 2026.6,
+   "title": "Planning the food cart",
+   "titleZh": "餐车梦",
+   "place": "Brooklyn",
+   "lngLat": [
+    -73.99,
+    40.62
+   ],
+   "zoom": 14,
+   "pitch": 55,
+   "status": "reported",
+   "body": "Jacky and his cousin Jiming Wu got a New York City food cart permit and planned to sell rice noodle rolls, a taste of home, starting next year. One tribute says the cart had just opened days before the attack.",
+   "sources": [
+    {
+     "name": "21st Century Business Herald",
+     "url": "https://m.21jingji.com/article/20261211/herald/92f58214ef0220736c1f36250fed1b0f.html"
+    },
+    {
+     "name": "Jieun Ko",
+     "url": "https://jieunko.substack.com/p/remembering-our-brother-jiecai-liang"
+    },
+    {
+     "name": "RADII",
+     "url": "https://radii.co/article/the-cheung-fun-truck-that-never-opened"
+    }
+   ],
+   "scene": {
+    "tint": "#E7E2D9",
+    "setting": "A Brooklyn street corner",
+    "figures": [
+     {
+      "src": "jacky_sit",
+      "angle": -10,
+      "label": "Jacky"
+     },
+     {
+      "src": "cousin_sit",
+      "angle": 10,
+      "label": "cousin Jiming Wu"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ld1",
+   "group": "lastday",
+   "step": 1,
+   "date": "Nov 25, 2026",
+   "sort": 2026.9,
+   "title": "Getting to work",
+   "place": "18th Avenue, Bensonhurst",
+   "lngLat": [
+    -73.9925,
+    40.6145
+   ],
+   "zoom": 16,
+   "pitch": 65,
+   "bearing": 30,
+   "status": "reported",
+   "body": "Morning (time to confirm). He headed to Jiahao Restaurant on 18th Avenue, his newest job, for what would be an 11-hour shift.",
+   "sources": [
+    {
+     "name": "Cultura Colectiva",
+     "url": "https://culturacolectiva.com/en/history/jacky-liang-brooklyn-subway-attack-march-justice/?noamp=mobile"
+    },
+    {
+     "name": "21st Century Business Herald",
+     "url": "https://m.21jingji.com/article/20261211/herald/92f58214ef0220736c1f36250fed1b0f.html"
+    }
+   ],
+   "scene": {
+    "tint": "#E6E1D8",
+    "setting": "18th Avenue, morning",
+    "figures": [
+     {
+      "src": "jacky_bag_blue",
+      "angle": 0,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ld2",
+   "group": "lastday",
+   "step": 2,
+   "date": "Nov 25, 2026",
+   "sort": 2026.901,
+   "title": "Behind the wok",
+   "place": "Jiahao Restaurant, 18th Avenue",
+   "lngLat": [
+    -73.9925,
+    40.6145
+   ],
+   "zoom": 17,
+   "pitch": 65,
+   "bearing": 60,
+   "status": "reported",
+   "body": "Coworkers and friends remember his generosity, his work ethic and his deep knowledge of Cantonese cooking.",
+   "sources": [
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/news/us-news/oil-burns-sore-back-long-hours-chef-liang-jacky-jie-cai-fed-new-york-rcna613415"
+    }
+   ],
+   "scene": {
+    "tint": "#E4DED4",
+    "setting": "A restaurant kitchen (with the owner’s permission)",
+    "figures": [
+     {
+      "src": "jacky_wok",
+      "angle": 0,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ld3",
+   "group": "lastday",
+   "step": 3,
+   "date": "Nov 25, 2026",
+   "sort": 2026.902,
+   "title": "Working until [time] pm",
+   "place": "Jiahao Restaurant, 18th Avenue",
+   "lngLat": [
+    -73.9925,
+    40.6145
+   ],
+   "zoom": 17,
+   "pitch": 65,
+   "bearing": 90,
+   "status": "reported",
+   "body": "It was the eve of Thanksgiving, and he worked a long shift. Reports don’t give the time it ended; they place the attack between about 9:30 pm and 11:15 pm.",
+   "sources": [
+    {
+     "name": "Cultura Colectiva",
+     "url": "https://culturacolectiva.com/en/history/jacky-liang-brooklyn-subway-attack-march-justice/?noamp=mobile"
+    },
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#DCD6CC",
+    "setting": "The kitchen at night",
+    "figures": [
+     {
+      "src": "jacky_chef",
+      "angle": 0,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ld4",
+   "group": "lastday",
+   "step": 4,
+   "date": "Nov 25, 2026",
+   "sort": 2026.903,
+   "title": "Changing out of his whites",
+   "place": "Jiahao Restaurant, 18th Avenue",
+   "lngLat": [
+    -73.9925,
+    40.6145
+   ],
+   "zoom": 17,
+   "pitch": 65,
+   "bearing": 120,
+   "status": "imagined",
+   "body": "An imagined detail: hanging up his chef jacket and changing into his own clothes for the ride home.",
+   "sources": [],
+   "scene": {
+    "tint": "#DDD8CF",
+    "setting": "A back room",
+    "figures": [
+     {
+      "src": "jacky_bag_blue",
+      "angle": 0,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ld5",
+   "group": "lastday",
+   "step": 5,
+   "date": "Nov 25, 2026",
+   "sort": 2026.904,
+   "title": "The ride home",
+   "place": "Northbound D train",
+   "lngLat": [
+    -73.996,
+    40.625
+   ],
+   "zoom": 15,
+   "pitch": 60,
+   "bearing": -30,
+   "status": "reported",
+   "body": "He boarded a northbound D train toward home, tired after his shift and looking forward to his trip home to China. Where he got on has not been reported.",
+   "sources": [
+    {
+     "name": "Cultura Colectiva",
+     "url": "https://culturacolectiva.com/en/history/jacky-liang-brooklyn-subway-attack-march-justice/?noamp=mobile"
+    },
+    {
+     "name": "NBC News",
+     "url": "https://www.nbcnews.com/news/us-news/oil-burns-sore-back-long-hours-chef-liang-jacky-jie-cai-fed-new-york-rcna613415"
+    }
+   ],
+   "scene": {
+    "tint": "#D9D6D0",
+    "setting": "Inside a D train car (no passengers’ faces)",
+    "figures": [
+     {
+      "src": "jacky_bag_blue",
+      "angle": 0,
+      "label": "Jacky"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ld6",
+   "group": "lastday",
+   "step": 6,
+   "date": "Nov 25, 2026",
+   "sort": 2026.905,
+   "title": "The attack",
+   "place": "D train and Fort Hamilton Parkway platform",
+   "lngLat": [
+    -73.994,
+    40.6405
+   ],
+   "zoom": 15,
+   "pitch": 0,
+   "status": "silence",
+   "body": "On the train and then on the station platform, Jacky was attacked by three minors and badly injured. This moment is not illustrated.",
+   "sources": [
+    {
+     "name": "ABC7 New York",
+     "url": "https://abc7ny.com/post/family-jacky-liang-attends-candlelight-vigil-subway-station-where-he-was-attacked/20154075/"
+    },
+    {
+     "name": "Oxygen",
+     "url": "https://www.oxygen.com/crime-news/jie-cai-jacky-liangs-death-what-to-know-about-subway-attack-by-3-minors"
+    },
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ]
+  },
+  {
+   "id": "flight",
+   "group": "end",
+   "date": "Dec 3, 2026",
+   "sort": 2026.92,
+   "title": "The flight home, never taken",
+   "titleZh": "回家的机票",
+   "place": "New York (JFK) to China",
+   "lngLat": [
+    -73.7781,
+    40.6413
+   ],
+   "zoom": 11,
+   "pitch": 40,
+   "status": "planned",
+   "body": "In September he told a former coworker he had bought a ticket home for December 3, to see his mother and son before the New Year. He had paid off his debts. The ticket went unused. Flight details have not been reported.",
+   "sources": [
+    {
+     "name": "Medium (citing Gothamist)",
+     "url": "https://medium.com/@umartabbsum/the-life-behind-the-name-remembering-jacky-laing-jie-cai-5a0db7030710"
+    },
+    {
+     "name": "The Standard",
+     "url": "https://www.thestandard.com.hk/world/article/351055/Funeral-set-for-slain-Chinese-chef-as-relatives-head-to-New-York"
+    }
+   ],
+   "scene": {
+    "tint": "#E3E3DF",
+    "setting": "An airport, or a plane window",
+    "figures": [],
+    "emptySeat": true
+   }
+  },
+  {
+   "id": "ld7",
+   "group": "lastday",
+   "step": 7,
+   "date": "Dec 4, 2026",
+   "sort": 2026.93,
+   "title": "His death",
+   "place": "New York",
+   "lngLat": [
+    -73.994,
+    40.6405
+   ],
+   "zoom": 12,
+   "pitch": 0,
+   "status": "silence",
+   "body": "Jacky died after more than a week in hospital. The medical examiner ruled his death a homicide. His family donated his organs.",
+   "sources": [
+    {
+     "name": "Oxygen",
+     "url": "https://www.oxygen.com/crime-news/jie-cai-jacky-liangs-death-what-to-know-about-subway-attack-by-3-minors"
+    },
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ]
+  },
+  {
+   "id": "m00",
+   "group": "memorial",
+   "date": "Dec 5, 2026",
+   "sort": 2026.9450000000002,
+   "title": "March across the Brooklyn Bridge",
+   "place": "Cadman Plaza across the Brooklyn Bridge to City Hall · New York, NY",
+   "city": "New York, NY",
+   "lngLat": [
+    -73.9969,
+    40.7061
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Council Member Susan Zhuang.",
+   "sources": [
+    {
+     "name": "Oxygen",
+     "url": "https://www.oxygen.com/crime-news/jie-cai-jacky-liangs-death-what-to-know-about-subway-attack-by-3-minors"
+    },
+    {
+     "name": "6abc",
+     "url": "https://6abc.com/post/family-jacky-jie-cai-liang-joins-brooklyn-new-york-march-chef-dies-subway-attack/20125561/"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Cadman Plaza across the Brooklyn Bridge to City Hall",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m01",
+   "group": "memorial",
+   "date": "Dec 11, 2026",
+   "sort": 2026.95101,
+   "title": "Vigil",
+   "place": "FACTS Charter School lot · Philadelphia, PA",
+   "city": "Philadelphia, PA",
+   "lngLat": [
+    -75.1545,
+    39.9555
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Asian Americans United and others.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "FACTS Charter School lot",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m02",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95202,
+   "title": "Candlelight vigil with his family",
+   "place": "44th St & Fort Hamilton Pkwy · Brooklyn, NY",
+   "city": "Brooklyn, NY",
+   "lngLat": [
+    -73.9937,
+    40.6403
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Offices of Sen. Stephen Chan and Assembly Member Lester Chang.",
+   "sources": [
+    {
+     "name": "ABC7 New York",
+     "url": "https://abc7ny.com/post/family-jacky-liang-attends-candlelight-vigil-subway-station-where-he-was-attacked/20154075/"
+    },
+    {
+     "name": "NBC New York",
+     "url": "https://nbcnewyork.com/news/local/brooklyn-vigil-draws-thousands-demanding-justice-for-jacky-liang/6584340/"
+    },
+    {
+     "name": "amNY",
+     "url": "https://www.amny.com/police-fire/family-of-slain-chef-jacky-liang-break-down-into-tears-as-they-visit-site-of-fatal-beating/"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "44th St & Fort Hamilton Pkwy",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m03",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95203,
+   "title": "Vigil and march",
+   "place": "Boston Common, then a march to Chinatown · Boston, MA",
+   "city": "Boston, MA",
+   "lngLat": [
+    -71.0656,
+    42.355
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by NECAA.",
+   "sources": [
+    {
+     "name": "Sampan",
+     "url": "https://www.sampan.org/post/he-s-just-trying-to-get-home-thousands-join-jacky-liang-vigil-grapple-with-what-s-next"
+    },
+    {
+     "name": "Al Jazeera",
+     "url": "https://aljazeera.com/news/2026/12/13/thousands-rally-across-us-in-honor-of-slain-chinese-immigrant-jacky-liang"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Boston Common, then a march to Chinatown",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m04",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95204,
+   "title": "Rally and march",
+   "place": "Washington Monument and the National Mall · Washington, DC",
+   "city": "Washington, DC",
+   "lngLat": [
+    -77.0353,
+    38.8895
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "Newsweek",
+     "url": "https://newsweek.com/map-and-photos-show-jacky-liang-anti-asian-hate-rallies-across-us-12823346"
+    },
+    {
+     "name": "SCMP",
+     "url": "https://scmp.com/news/us/article/3377856/global-rallies-honour-chinese-chef-jacky-liang-killed-new-york-subway-attack"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Washington Monument and the National Mall",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m05",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95205,
+   "title": "Rally with 42 seconds of silence",
+   "place": "Gloria Molina Grand Park · Los Angeles, CA",
+   "city": "Los Angeles, CA",
+   "lngLat": [
+    -118.2468,
+    34.0558
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Ding Yi and others.",
+   "sources": [
+    {
+     "name": "AsAmNews",
+     "url": "https://asamnews.com/2026/12/18/jacky-liang-los-angeles-rally-justice/"
+    },
+    {
+     "name": "NBC Los Angeles",
+     "url": "https://www.nbclosangeles.com/news/local/jacky-liang-los-angeles-rally/3982231/"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Gloria Molina Grand Park",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m06",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95206,
+   "title": "March and rally",
+   "place": "Downtown · San Francisco, CA",
+   "city": "San Francisco, CA",
+   "lngLat": [
+    -122.4193,
+    37.7793
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "China Daily",
+     "url": "https://www.chinadailyhk.com/article/644193"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Downtown",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m07",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95207,
+   "title": "Rally",
+   "place": "Bellevue Downtown Park · Bellevue, WA",
+   "city": "Bellevue, WA",
+   "lngLat": [
+    -122.204,
+    47.6123
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "KOMO",
+     "url": "https://komonews.com/news/local/thousands-gather-across-seattle-and-bellevue-to-honor-jacky-liangs-life-demand-justice-new-york-city-attack-asian-community-justice-crime"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Bellevue Downtown Park",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m08",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95208,
+   "title": "Vigil",
+   "place": "Hing Hay Park, Chinatown-International District · Seattle, WA",
+   "city": "Seattle, WA",
+   "lngLat": [
+    -122.3245,
+    47.5986
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "KOMO",
+     "url": "https://komonews.com/news/local/thousands-gather-across-seattle-and-bellevue-to-honor-jacky-liangs-life-demand-justice-new-york-city-attack-asian-community-justice-crime"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Hing Hay Park, Chinatown-International District",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m09",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95209,
+   "title": "Rally",
+   "place": "Liberty Plaza, Georgia State Capitol · Atlanta, GA",
+   "city": "Atlanta, GA",
+   "lngLat": [
+    -84.388,
+    33.7486
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "WABE",
+     "url": "https://www.wabe.org/asian-americans-rally-at-georgia-capitol-to-mourn-jacky-liang/"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Liberty Plaza, Georgia State Capitol",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m10",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.9521,
+   "title": "Candlelight vigil",
+   "place": "MacDonald Park, Forest Hills · Queens, NY",
+   "city": "Queens, NY",
+   "lngLat": [
+    -73.846,
+    40.7206
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Forest Hills Asian Association.",
+   "sources": [
+    {
+     "name": "QNS",
+     "url": "https://qns.com/2026/12/forest-hills-vigil-jacky-liang/"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "MacDonald Park, Forest Hills",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m11",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95211,
+   "title": "Rally and vigil",
+   "place": "Government Center · Charlotte, NC",
+   "city": "Charlotte, NC",
+   "lngLat": [
+    -80.8403,
+    35.2214
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "GSM Global News",
+     "url": "https://gsmglobalnews.com/article/d20261212-liangcharlotte1.html"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Government Center",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m12",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95212,
+   "title": "Rally",
+   "place": "County Administration Building · San Diego, CA",
+   "city": "San Diego, CA",
+   "lngLat": [
+    -117.1712,
+    32.7212
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "NBC San Diego",
+     "url": "https://www.nbcsandiego.com/news/local/san-diegans-rally-to-call-for-justice-after-death-of-new-york-man-jacky-liang/4113681/"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "County Administration Building",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m13",
+   "group": "memorial",
+   "date": "Dec 12, 2026",
+   "sort": 2026.95213,
+   "title": "Rally",
+   "place": "Wooldridge Square · Austin, TX",
+   "city": "Austin, TX",
+   "lngLat": [
+    -97.7466,
+    30.2694
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Wooldridge Square",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m14",
+   "group": "memorial",
+   "date": "Dec 13, 2026",
+   "sort": 2026.95314,
+   "title": "March",
+   "place": "March through the city · Irvine, CA",
+   "city": "Irvine, CA",
+   "lngLat": [
+    -117.8265,
+    33.6846
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "NBC Los Angeles",
+     "url": "https://www.nbclosangeles.com/news/local/jacky-liang-los-angeles-rally/3982231/"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "March through the city",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m15",
+   "group": "memorial",
+   "date": "Dec 13, 2026",
+   "sort": 2026.95315,
+   "title": "Vigil",
+   "place": "Diversity Plaza, Jackson Heights · Queens, NY",
+   "city": "Queens, NY",
+   "lngLat": [
+    -73.8913,
+    40.7474
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Paolo Javier, Los Herederos, QUEENSBOUND.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Diversity Plaza, Jackson Heights",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m16",
+   "group": "memorial",
+   "date": "Dec 13, 2026",
+   "sort": 2026.95316,
+   "title": "Vigil",
+   "place": "Los Angeles State Historic Park · Los Angeles, CA",
+   "city": "Los Angeles, CA",
+   "lngLat": [
+    -118.23,
+    34.0656
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organizer not named in reports.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Los Angeles State Historic Park",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m17",
+   "group": "memorial",
+   "date": "Dec 17, 2026",
+   "sort": 2026.9571700000001,
+   "title": "Vigil",
+   "place": "Ross School of Business, University of Michigan · Ann Arbor, MI",
+   "city": "Ann Arbor, MI",
+   "lngLat": [
+    -83.7383,
+    42.2731
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by U-M International Center.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Ross School of Business, University of Michigan",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m18",
+   "group": "memorial",
+   "date": "Dec 18, 2026",
+   "sort": 2026.95818,
+   "title": "Funeral, speeches and a procession with a brass band",
+   "place": "Wan Shou Funeral Home, Bensonhurst · Brooklyn, NY",
+   "city": "Brooklyn, NY",
+   "lngLat": [
+    -73.9968,
+    40.6045
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by His family.",
+   "sources": [
+    {
+     "name": "NPR",
+     "url": "https://www.npr.org/2026/12/18/nx-s1-6081493/hundreds-of-mourners-remember-jacky-liang-at-his-funeral-in-brooklyn"
+    },
+    {
+     "name": "Korea Times",
+     "url": "https://www.koreatimes.co.kr/world/20261218/funeral-to-be-held-for-chinese-chef-liang-jiecai-murdered-on-ny-subway"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Wan Shou Funeral Home, Bensonhurst",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m19",
+   "group": "memorial",
+   "date": "Dec 18, 2026",
+   "sort": 2026.95819,
+   "title": "Burial",
+   "place": "Moravian Cemetery · Staten Island, NY",
+   "city": "Staten Island, NY",
+   "lngLat": [
+    -74.1256,
+    40.5857
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by His family.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Moravian Cemetery",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m20",
+   "group": "memorial",
+   "date": "Dec 18, 2026",
+   "sort": 2026.9582,
+   "title": "Vigil",
+   "place": "Bottega Exchange, 6675 S Tenaya Way · Las Vegas, NV",
+   "city": "Las Vegas, NV",
+   "lngLat": [
+    -115.2477,
+    36.0711
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by One APIA Nevada.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Bottega Exchange, 6675 S Tenaya Way",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m21",
+   "group": "memorial",
+   "date": "Dec 19, 2026",
+   "sort": 2026.95921,
+   "title": "Vigil",
+   "place": "Marlton Plaza, 2005 E Marlton Pike · Cherry Hill, NJ",
+   "city": "Cherry Hill, NJ",
+   "lngLat": [
+    -74.96,
+    39.9037
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Asian American Alliance in South Jersey.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Marlton Plaza, 2005 E Marlton Pike",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m22",
+   "group": "memorial",
+   "date": "Dec 19, 2026",
+   "sort": 2026.95922,
+   "title": "March (unconfirmed)",
+   "place": "Kauppatori to Kansalaistori · Helsinki, Finland",
+   "city": "Helsinki, Finland",
+   "lngLat": [
+    24.9525,
+    60.1675
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Volunteers.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Kauppatori to Kansalaistori",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m23",
+   "group": "memorial",
+   "date": "Dec 20, 2026",
+   "sort": 2026.9602300000001,
+   "title": "Vigil and rally",
+   "place": "Queens Borough Hall steps · Queens, NY",
+   "city": "Queens, NY",
+   "lngLat": [
+    -73.8288,
+    40.7128
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Queens Borough President.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Queens Borough Hall steps",
+    "figures": [],
+    "memorial": true
+   }
+  },
+  {
+   "id": "m24",
+   "group": "memorial",
+   "date": "Dec 20, 2026",
+   "sort": 2026.96024,
+   "title": "Gathering",
+   "place": "Puerta del Sol · Madrid, Spain",
+   "city": "Madrid, Spain",
+   "lngLat": [
+    -3.7035,
+    40.4169
+   ],
+   "zoom": 15.5,
+   "pitch": 60,
+   "status": "memorial",
+   "body": "Organized by Local Chinese community.",
+   "sources": [
+    {
+     "name": "1point3acres",
+     "url": "https://www.1point3acres.com/next/act/liang/en"
+    }
+   ],
+   "scene": {
+    "tint": "#E8E4DC",
+    "setting": "Puerta del Sol",
+    "figures": [],
+    "memorial": true
+   }
+  }
+ ]
+}
