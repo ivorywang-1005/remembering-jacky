@@ -64,25 +64,15 @@ a:hover { color: #8E3220; }
 .timeline { position: absolute; left: 96px; right: 96px; bottom: 30px; height: 34px; z-index: 2; transition: opacity 400ms; }
 .phase-scene .timeline { opacity: 0; pointer-events: none; }
 .tl-line { position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgba(31,27,22,0.18); }
-.tl-dot { position: absolute; top: -9px; width: 20px; height: 20px; transform: translateX(-50%); border: 0; background: none; padding: 0; }
-.tl-dot::before { transform: translateY(var(--y, 0)) scale(var(--s, 1)); transition: transform 120ms ease-out, background 120ms; }
-.docking .tl-dot::before { transition: transform 60ms linear, background 120ms; }
-.tl-dot::before { content: ''; position: absolute; left: 7px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: rgba(31,27,22,0.4); }
-.tl-dot.imagined::before { background: none; box-shadow: inset 0 0 0 1px rgba(31,27,22,0.5); }
-.tl-dot.memorial::before { background: rgba(180,67,46,0.55); width: 4px; height: 4px; left: 8px; top: 8px; }
-.tl-dot.silence::before { background: var(--ink); }
-.tl-dot.pop::before, .tl-dot.on::before, .tl-dot:focus-visible::before { background: var(--seal); }
-.tl-dot.on:not(.pop)::before { transform: scale(1.6); }
-.timeline { cursor: default; }
-.timeline.docking { cursor: pointer; }
-.tl-card { position: absolute; bottom: 58px; z-index: 4; transform: translateX(-50%); width: 200px; background: rgba(251,249,244,0.98); border-radius: 10px; box-shadow: 0 10px 28px rgba(31,27,22,0.2); padding: 8px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; animation: tl-rise 160ms ease-out; }
-.tl-card img { width: 100%; height: 108px; object-fit: cover; border-radius: 6px; background: #ECE6DA; margin-bottom: 3px; }
-.tl-card img.sketch { object-fit: contain; padding: 6px; }
-.tl-c-date { font: 11px var(--sans); color: var(--ink-3); }
-.tl-card strong { font: 600 14px/1.3 var(--serif); }
-@keyframes tl-rise { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
-@media (prefers-reduced-motion: reduce) { .tl-dot::before { transition: none; } .tl-card { animation: none; } }
-.tl-year { position: absolute; top: 12px; transform: translateX(-50%); font: italic 14px var(--serif); color: var(--ink-3); white-space: nowrap; }
+.tl-dot { position: absolute; left: 0; top: -9px; width: 20px; height: 20px; margin-left: -10px; border: 0; background: none; padding: 0; }
+.tl-pip { position: absolute; left: 7px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: rgba(31,27,22,0.4); transition: background 120ms; }
+.tl-dot.imagined .tl-pip { background: none; box-shadow: inset 0 0 0 1px rgba(31,27,22,0.5); }
+.tl-dot.memorial .tl-pip { background: rgba(180,67,46,0.6); width: 5px; height: 5px; left: 7.5px; top: 7.5px; }
+.tl-dot.silence .tl-pip { background: var(--ink); }
+.tl-dot.pop .tl-pip, .tl-dot.on .tl-pip, .tl-dot:focus-visible .tl-pip { background: var(--seal); box-shadow: none; }
+.tl-year { position: absolute; left: 0; top: 12px; font: italic 14px var(--serif); color: var(--ink-3); white-space: nowrap; pointer-events: none; }
+.tl-year span { display: block; transform: translateX(-50%); }
+.tl-year.minor { font-size: 12px; }
 
 /* Scene */
 .scene { position: absolute; inset: 0; z-index: 5; background: var(--paper); }
@@ -175,3 +165,13 @@ a:hover { color: #8E3220; }
 .flight-tag { border: 0; background: rgba(246,243,236,0.92); color: var(--seal); font: italic 14px var(--serif); padding: 4px 10px; border-radius: 12px; white-space: nowrap; box-shadow: 0 2px 8px rgba(31,27,22,0.1); min-height: 30px; }
 .flight-tag .ft-date { font: 11px var(--sans); color: var(--ink-3); font-style: normal; margin-left: 4px; }
 .flight-tag:hover { background: var(--paper); text-decoration: underline dotted; }
+
+/* Timeline preview card */
+.timeline { cursor: default; }
+.timeline.docking { cursor: pointer; }
+.tl-card { position: absolute; left: 0; bottom: 58px; z-index: 4; margin-left: -100px; width: 200px; background: rgba(251,249,244,0.98); border-radius: 10px; box-shadow: 0 10px 28px rgba(31,27,22,0.2); padding: 8px; pointer-events: none; transform-origin: 50% 100%; }
+.tl-card-body { display: flex; flex-direction: column; gap: 3px; }
+.tl-card img { width: 100%; height: 108px; object-fit: cover; border-radius: 6px; background: #ECE6DA; margin-bottom: 3px; display: block; }
+.tl-card img.sketch { object-fit: contain; padding: 6px; }
+.tl-c-date { font: 11px var(--sans); color: var(--ink-3); }
+.tl-card strong { font: 600 14px/1.3 var(--serif); }
